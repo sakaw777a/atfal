@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>sakaw — </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&family=Rubik:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          mint: '#A8E6CD', mintDeep: '#7FD1AE',
+          sky: '#A9D6E5', skyDeep: '#7FC0D6',
+          yellow: '#FFE699', yellowDeep: '#FFD65C',
+          peach: '#FFD3B0', peachDeep: '#FFB37E',
+          coral: '#FF8C7A', coralDeep: '#FF6F58',
+          ink: '#3A3A4A', cream: '#FFFBF3',
+        },
+        fontFamily: {
+          display: ['"Baloo 2"', '"Cairo"', 'cursive'],
+          body: ['"Rubik"', 'sans-serif'],
+        },
+        borderRadius: { blob: '40% 60% 60% 40% / 50% 45% 55% 50%' }
+      }
+    }
+  }
+</script>
+<style>
+  body { background-color: #FFFBF3; }
+  .blob-btn{border-radius:999px;}
+  .card-lift{transition:transform .25s ease, box-shadow .25s ease;}
+  .card-lift:hover{transform:translateY(-6px) rotate(1deg); box-shadow:0 16px 30px -10px rgba(58,58,74,0.18);}
+  .nav-underline{position:relative;}
+  .nav-underline::after{content:'';position:absolute;right:0;left:0;bottom:-4px;height:3px;background:currentColor;border-radius:999px;transform:scaleX(0);transform-origin:right;transition:transform .25s ease;}
+  .nav-underline:hover::after{transform:scaleX(1);}
+  :focus-visible{outline:3px solid #FF6F58;outline-offset:3px;border-radius:8px;}
+  .chip{transition:all .2s ease;}
+  .chip.active{background:#FF8C7A;color:white;border-color:#FF8C7A;}
+  @keyframes pop-in{0%{transform:scale(.92);opacity:0;}100%{transform:scale(1);opacity:1;}}
+  .pop-in{animation:pop-in .4s ease-out both;}
+</style>
+</head>
+<body class="font-body text-ink antialiased overflow-x-hidden">
+
+<header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-sm border-b-2 border-ink/5">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 shrink-0">
+      <span class="text-3xl">🧸</span>
+      <span class="font-display text-3xl text-coralDeep" style="font-weight:700;">سكاو كيدز</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 font-display text-lg text-ink/80">
+      <a href="index.html" class="nav-underline">الرئيسية</a>
+      <a href="index.html#playground" class="nav-underline">ركن التنسيق</a>
+      <a href="collection.html?type=boys" id="nav-boys" class="nav-underline">كولكشن الولاد</a>
+      <a href="collection.html?type=girls" id="nav-girls" class="nav-underline">كولكشن البنات</a>
+      <a href="index.html#favorites" class="nav-underline">مفضلة ماما</a>
+    </nav>
+    <button class="blob-btn bg-coral hover:bg-coralDeep text-white font-display text-lg px-6 py-2.5 shadow-md transition-colors">
+      ابدأي التنسيق
+    </button>
+  </div>
+</header>
+
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-6">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div>
+      <span id="page-eyebrow" class="inline-block bg-yellow text-ink font-display text-sm px-4 py-1.5 rounded-full mb-3 rotate-1">
+        اختيارات مُنسّقة بعناية
+      </span>
+      <h1 id="page-title" class="font-display text-5xl text-ink"></h1>
+      <p id="page-sub" class="text-ink/60 mt-2"></p>
+    </div>
+
+    <div class="inline-flex bg-white rounded-full p-1.5 shadow-md border-2 border-ink/5 self-start">
+      <button id="toggle-boys" class="chip blob-btn font-display px-6 py-2.5 border-2 border-transparent">🧒 الولاد</button>
+      <button id="toggle-girls" class="chip blob-btn font-display px-6 py-2.5 border-2 border-transparent">👧 البنات</button>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-6">
+  <div class="bg-white/70 rounded-3xl p-5 shadow-sm border-2 border-white flex flex-wrap gap-6">
+
+    <div>
+      <p class="font-display text-sm text-ink/50 mb-2">الفئة العمرية</p>
+      <div class="flex flex-wrap gap-2" id="filter-age">
+        <button class="chip active bg-cream border-2 border-ink/10 rounded-full px-4 py-1.5 text-sm font-display" data-age="all">الكل</button>
+        <button class="chip bg-cream border-2 border-ink/10 rounded-full px-4 py-1.5 text-sm font-display" data-age="toddler">حضانة (٢-٤)</button>
+        <button class="chip bg-cream border-2 border-ink/10 rounded-full px-4 py-1.5 text-sm font-display" data-age="kid">أطفال (٥-٨)</button>
+        <button class="chip bg-cream border-2 border-ink/10 rounded-full px-4 py-1.5 text-sm font-display" data-age="tween">قبل المراهقة (٩-١٢)</button>
+      </div>
+    </div>
+
+    <div>
+      <p class="font-display text-sm text-ink/50 mb-2">المناسبة</p>
+      <div class="flex flex-wrap gap-2" id="filter-activity">
+        <button class="chip active bg-cream border-2 border-ink/10 rounded-full px-4 py-1.5 text-sm font-display" data-activity="all">الكل</button>
+        <button class="chip bg-cream border-2 border-ink/10 rounded-full px-4 py-1.5 text-sm font-display" data-activity="school">🎒 مدرسة</button>
+        <button class="chip bg-cream border-2 border-ink/10 rounded-full px-4 py-1.5 text-sm font-display" data-activity="play">🌳 لعب</button>
+        <button class="chip bg-cream border-2 border-ink/10 rounded-full px-4 py-1.5 text-sm font-display" data-activity="party">🎂 عيد ميلاد</button>
+        <button class="chip bg-cream border-2 border-ink/10 rounded-full px-4 py-1.5 text-sm font-display" data-activity="eid">🌙 عيد</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-6 lg:px-10 py-10">
+  <p id="results-count" class="text-ink/50 text-sm mb-4 font-display"></p>
+  <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+  <p id="empty-state" class="hidden text-center text-ink/50 font-display text-lg py-16">
+    😅 مفيش قطع تطابق الفلتر ده دلوقتي، جربي فلتر تاني
+  </p>
+</section>
+
+<footer class="bg-ink text-cream/80 mt-10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+    <div>
+      <span class="font-display text-2xl text-white">سكاو كيدز</span>
+      <p class="text-sm mt-3 text-cream/60">ستايل بروح مرحة، لأمهات مشغولات وأطفال أنيقين.</p>
+    </div>
+    <div>
+      <p class="font-display text-lg text-white mb-3">تسوّقي</p>
+      <ul class="space-y-2 text-sm text-cream/60">
+        <li><a href="collection.html?type=boys" class="hover:text-white">كولكشن الولاد</a></li>
+        <li><a href="collection.html?type=girls" class="hover:text-white">كولكشن البنات</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-display text-lg text-white mb-3">العبي</p>
+      <ul class="space-y-2 text-sm text-cream/60">
+        <li><a href="index.html#playground" class="hover:text-white">ركن التنسيق</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-display text-lg text-white mb-3">تابعينا</p>
+      <div class="flex gap-3 text-2xl">
+        <a href="#" aria-label="انستجرام">📸</a>
+        <a href="#" aria-label="بينترست">📌</a>
+      </div>
+    </div>
+  </div>
+  <div class="text-center text-xs text-cream/40 pb-6">© 2026 سكاو كيدز. بحب 💛 لأصغر أهل الموضة.</div>
+</footer>
+
+<script>
+  const PRODUCTS = {
+    boys: [
+      { name: "طقم بلوزة وبنطلون مدرسي", age: "kid", activity: "school", icon: "👕", price: "٣٥٠ ج.م", color: "sky" },
+      { name: "تيشيرت وشورت للعب", age: "toddler", activity: "play", icon: "🩳", price: "٢٢٠ ج.م", color: "mint" },
+      { name: "قميص كتف مناسبات", age: "tween", activity: "party", icon: "👔", price: "٤٨٠ ج.م", color: "peach" },
+      { name: "جلابية عيد مطرزة", age: "kid", activity: "eid", icon: "🥻", price: "٥٥٠ ج.م", color: "yellow" },
+      { name: "طقم رياضي هودي", age: "kid", activity: "play", icon: "🧥", price: "٣١٠ ج.م", color: "sky" },
+      { name: "بدلة رسمية صغيرة", age: "tween", activity: "party", icon: "🕴️", price: "٦٥٠ ج.م", color: "peach" },
+      { name: "بلوزة كارتون حضانة", age: "toddler", activity: "school", icon: "🎨", price: "١٨٠ ج.م", color: "mint" },
+      { name: "قميص العيد الأبيض", age: "toddler", activity: "eid", icon: "🤍", price: "٣٠٠ ج.م", color: "yellow" },
+      { name: "طقم دينيم كاجوال", age: "tween", activity: "play", icon: "👖", price: "٣٩٠ ج.م", color: "sky" },
+    ],
+    girls: [
+      { name: "فستان مدرسي كاروهات", age: "kid", activity: "school", icon: "👗", price: "٣٨٠ ج.م", color: "peach" },
+      { name: "طقم تيشيرت وتنورة لعب", age: "toddler", activity: "play", icon: "🎀", price: "٢٤٠ ج.م", color: "mint" },
+      { name: "فستان سواريه للأعياد", age: "tween", activity: "party", icon: "👑", price: "٦٩٠ ج.م", color: "yellow" },
+      { name: "فستان عيد مُطرز", age: "kid", activity: "eid", icon: "✨", price: "٥٨٠ ج.م", color: "peach" },
+      { name: "طقم رياضي وردي", age: "kid", activity: "play", icon: "🎽", price: "٣٠٠ ج.م", color: "sky" },
+      { name: "فستان تول حفلات", age: "toddler", activity: "party", icon: "🧁", price: "٤٢٠ ج.م", color: "yellow" },
+      { name: "بلوزة وجيبة حضانة", age: "toddler", activity: "school", icon: "🖍️", price: "٢٠٠ ج.م", color: "mint" },
+      { name: "قفطان عيد فاخر", age: "tween", activity: "eid", icon: "🌙", price: "٦٢٠ ج.م", color: "peach" },
+      { name: "طقم دينيم وبلوزة", age: "tween", activity: "school", icon: "👖", price: "٣٦٠ ج.م", color: "sky" },
+    ]
+  };
+
+  const COLOR_MAP = { sky: "bg-sky/40", mint: "bg-mint/40", peach: "bg-peach/40", yellow: "bg-yellow/50" };
+
+  let currentType = new URLSearchParams(location.search).get('type') === 'girls' ? 'girls' : 'boys';
+  let currentAge = 'all';
+  let currentActivity = 'all';
+
+  const titleEl = document.getElementById('page-title');
+  const subEl = document.getElementById('page-sub');
+  const gridEl = document.getElementById('product-grid');
+  const countEl = document.getElementById('results-count');
+  const emptyEl = document.getElementById('empty-state');
+  const toggleBoys = document.getElementById('toggle-boys');
+  const toggleGirls = document.getElementById('toggle-girls');
+  const navBoys = document.getElementById('nav-boys');
+  const navGirls = document.getElementById('nav-girls');
+
+  function setType(type) {
+    currentType = type;
+    toggleBoys.classList.toggle('active', type === 'boys');
+    toggleGirls.classList.toggle('active', type === 'girls');
+    navBoys.classList.toggle('text-coralDeep', type === 'boys');
+    navGirls.classList.toggle('text-coralDeep', type === 'girls');
+    if (type === 'boys') {
+      titleEl.textContent = 'كولكشن الولاد';
+      subEl.textContent = 'من الحضانة لقبل المراهقة، يومي وأنيق.';
+    } else {
+      titleEl.textContent = 'كولكشن البنات';
+      subEl.textContent = 'فساتين مبهجة وقطع مريحة لكل يوم.';
+    }
+    const url = new URL(location.href);
+    url.searchParams.set('type', type);
+    history.replaceState(null, '', url);
+    render();
+  }
+
+  function render() {
+    const list = PRODUCTS[currentType].filter(p =>
+      (currentAge === 'all' || p.age === currentAge) &&
+      (currentActivity === 'all' || p.activity === currentActivity)
+    );
+
+    countEl.textContent = `${list.length} قطعة`;
+    gridEl.innerHTML = '';
+
+    if (list.length === 0) {
+      emptyEl.classList.remove('hidden');
+      return;
+    }
+    emptyEl.classList.add('hidden');
+
+    list.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'pop-in card-lift rounded-[2rem] overflow-hidden bg-white border-2 border-white shadow-sm';
+      card.innerHTML = `
+        <div class="h-44 flex items-center justify-center text-6xl ${COLOR_MAP[p.color]}">${p.icon}</div>
+        <div class="p-5">
+          <h3 class="font-display text-lg mb-1">${p.name}</h3>
+          <p class="text-coralDeep font-display text-lg mb-3">${p.price}</p>
+          <button class="w-full blob-btn bg-coral hover:bg-coralDeep text-white font-display py-2.5 transition-colors">
+            أضيفي للمفضلة 💛
+          </button>
+        </div>
+      `;
+      gridEl.appendChild(card);
+    });
+  }
+
+  toggleBoys.addEventListener('click', () => setType('boys'));
+  toggleGirls.addEventListener('click', () => setType('girls'));
+
+  document.getElementById('filter-age').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-age]');
+    if (!btn) return;
+    document.querySelectorAll('#filter-age .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentAge = btn.dataset.age;
+    render();
+  });
+
+  document.getElementById('filter-activity').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-activity]');
+    if (!btn) return;
+    document.querySelectorAll('#filter-activity .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentActivity = btn.dataset.activity;
+    render();
+  });
+
+  setType(currentType);
+</script>
+
+</body>
+</html>
